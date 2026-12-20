@@ -4,45 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#f7e4e7">
 <title>Little Baby | متجر ملابس الأطفال</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{ color-scheme: light only; }
 *{box-sizing:border-box; margin:0; padding:0;}
-body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:#fffaf7; color:#493b39; line-height:1.6;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:#fffaf7 !important; color:#493b39 !important; line-height:1.6;}
 header{background:#f7e4e7; text-align:center; padding:25px 15px;}
-header h1{color:#a45e70; font-size:38px;}
-header p{font-size:16px; color:#6b4f55;}
-nav{display:flex; justify-content:center; gap:20px; background:#fdf2f4; padding:10px; font-weight:600; flex-wrap:wrap;}
-nav a{color:#a45e70; text-decoration:none; font-size:15px;}
-.hero{background:#f5eee4; text-align:center; padding:40px 15px;}
-.hero h2{font-size:28px; color:#a45e70;}
-.hero p{font-size:17px; color:#5b4a47;}
-.products{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; padding:20px; max-width:1100px; margin:auto;}
-.card{background:#fff; border-radius:18px; padding:15px; text-align:center; box-shadow:0 5px 20px #0000000f;}
-.gallery{display:flex; overflow-x:auto; gap:8px; scroll-snap-type:x mandatory; border-radius:12px; margin-bottom:12px; background:#fdf2f4;}
-.gallery img{width:100%; flex:0 0 100%; scroll-snap-align:start; border-radius:12px; aspect-ratio:4/5; object-fit:cover; cursor:zoom-in; background:#fdf2f4; display:block;}
-.card h3{color:#a45e70; font-size:20px; margin-bottom:5px;}
-.meta{color:#7a6563; font-size:14px; margin-bottom:8px;}
+header h1{color:#a45e70; font-size:36px; margin-bottom:5px;}
+header p{font-size:15px; color:#6b4f55;}
+.hero{background:#f5eee4; text-align:center; padding:30px 15px;}
+.hero h2{font-size:24px; color:#a45e70;}
+.hero p{font-size:15px; color:#5b4a47;}
+.products{padding:20px; max-width:500px; margin:auto;}
+.card{background:#fff !important; border-radius:18px; padding:15px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,.08);}
+.gallery img{width:100%; border-radius:14px; aspect-ratio:4/5; object-fit:cover; cursor:zoom-in; display:block; background:#fdf2f4;}
+.card h3{color:#a45e70; font-size:22px; margin:12px 0 4px;}
+.meta{color:#7a6563; font-size:14px; margin-bottom:10px;}
 .sizes-label{color:#b3848e; font-size:14px; margin-bottom:8px; font-weight:600;}
-.size-options{display:flex; justify-content:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;}
-.size-btn{background:#fdf2f4; color:#a45e70; border:2px solid #f0d5da; padding:8px 14px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600;}
+.size-options{display:flex; justify-content:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+.size-btn{background:#fdf2f4; color:#a45e70; border:2px solid #f0d5da; padding:8px 16px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600;}
 .size-btn.active{background:#a45e70; color:#fff; border-color:#a45e70;}
-a.order{display:block; text-decoration:none; text-align:center; background:#25D366; color:#fff; border:0; padding:12px 25px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:16px; font-weight:700; width:100%; margin-bottom:8px;}
-a.order:hover{background:#1ebe5a;}
-button.copy{background:#a45e70; color:#fff; border:0; padding:10px 20px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; width:100%;}
-.features{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; max-width:1000px; margin:20px auto 40px; padding:0 20px;}
-.feature{background:#fdf2f4; border-radius:14px; padding:15px; text-align:center; font-size:14px; color:#6b4f55;}
-.feature strong{display:block; color:#a45e70; font-size:16px; margin-bottom:4px;}
-footer{background:#f7e4e7; text-align:center; padding:25px; font-size:14px; color:#6b4f55;}
-.lightbox{display:none; position:fixed; inset:0; background:rgba(0,0,0,.9); z-index:9999; align-items:center; justify-content:center; flex-direction:column;}
-.lightbox.active{display:flex;}
-.lightbox img{max-width:90%; max-height:80vh; border-radius:10px;}
-.lightbox .close{position:absolute; top:20px; left:20px; background:#fff; color:#a45e70; border:0; font-size:24px; width:40px; height:40px; border-radius:50%; cursor:pointer; font-weight:bold;}
-.lightbox .nav-btn{position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.85); color:#a45e70; border:0; font-size:28px; width:45px; height:45px; border-radius:50%; cursor:pointer;}
-.lightbox .prev{right:15px;} .lightbox .next{left:15px;}
-.lightbox .counter{color:#fff; margin-top:10px; font-size:14px;}
+a.order{display:block; text-decoration:none; text-align:center; background:#25D366; color:#fff; padding:14px; border-radius:10px; font-size:16px; font-weight:700; margin-bottom:8px;}
+button.copy{background:#a45e70; color:#fff; border:0; padding:12px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; width:100%;}
+footer{background:#f7e4e7; text-align:center; padding:20px; font-size:13px; color:#6b4f55; margin-top:15px;}
 </style>
 </head>
 <body>
@@ -52,20 +37,17 @@ footer{background:#f7e4e7; text-align:center; padding:25px; font-size:14px; colo
   <p>أناقة وراحة لصغاركم ❤️</p>
 </header>
 
-<nav>
-  <a href="#products">المنتجات</a>
-  <a href="#features">لماذا نحن</a>
-  <a href="https://wa.me/905395013630" target="_blank" rel="noopener">تواصل معنا</a>
-</nav>
-
 <section class="hero">
   <h2>أجمل ملابس الأطفال</h2>
   <p>اكتشفوا مجموعتنا الجديدة من الشاموا المبطن الفرو</p>
 </section>
 
-<section class="products" id="products">
+<section class="products">
   <div class="card">
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery">
+      <!-- هنا الصورة المرفقة من الرابط الخاص بك مباشرة -->
+      <img src="https://i.postimg.cc/cr3YmkKp/9e496aa8-4e7e-46e3-ba70-569e8af97410.jpg" alt="طقم شاموا مبطن فرو">
+    </div>
     <h3>طقم شاموا مبطن فرو</h3>
     <p class="meta">Verbena - كود 3269</p>
     <p class="sizes-label">اختاري المقاس:</p>
@@ -74,99 +56,33 @@ footer{background:#f7e4e7; text-align:center; padding:25px; font-size:14px; colo
       <button class="size-btn" onclick="selectSize(this,'12 شهر')">12 شهر</button>
       <button class="size-btn" onclick="selectSize(this,'18 شهر')">18 شهر</button>
     </div>
-    <a class="order" id="orderBtn" href="https://wa.me/905395013630" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+    <a class="order" id="orderBtn" href="https://wa.me/905395013630" target="_blank">اطلب عبر واتساب</a>
     <button class="copy" onclick="copyMessage()">نسخ رسالة الطلب</button>
   </div>
 </section>
 
-<section class="features" id="features">
-  <div class="feature"><strong>جودة عالية</strong>أقمشة ناعمة وآمنة</div>
-  <div class="feature"><strong>توصيل سريع</strong>لجميع الولايات</div>
-  <div class="feature"><strong>طلب سهل</strong>عبر واتساب مباشرة</div>
-</section>
-
 <footer>Little Baby © 2026</footer>
 
-<div class="lightbox" id="lightbox">
-  <button class="close" onclick="closeLightbox()">✕</button>
-  <button class="nav-btn prev" onclick="changeImage(-1)">‹</button>
-  <img id="lightbox-img" src="" alt="">
-  <button class="nav-btn next" onclick="changeImage(1)">›</button>
-  <p class="counter" id="counter"></p>
-</div>
-
 <script>
-const images = [
-  "img1.jpg",
-  "img2.jpg",
-  "img3.jpg",
-  "img4.jpg",
-  "img5.jpg",
-  "img6.jpg",
-  "img7.jpg"
-];
-
 let selectedSize = null;
-let currentIndex = 0;
-
-const gallery = document.getElementById('gallery');
-images.forEach((src, i)=>{
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = 'صورة المنتج ' + (i+1);
-  img.onclick = ()=>openLightbox(i);
-  gallery.appendChild(img);
-});
-
 function getMessage(){
   return `مرحباً، أريد طلب طقم شاموا مبطن فرو كود 3269، المقاس: ${selectedSize || 'غير محدد'}`;
 }
-
 function selectSize(btn, size){
   document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   selectedSize = size;
-  const url = "https://wa.me/905395013630?text=" + encodeURIComponent(getMessage());
-  document.getElementById('orderBtn').href = url;
+  document.getElementById('orderBtn').href = "https://wa.me/905395013630?text=" + encodeURIComponent(getMessage());
 }
-
 document.getElementById('orderBtn').addEventListener('click', function(e){
-  if(!selectedSize){
-    e.preventDefault();
-    alert('الرجاء اختيار المقاس أولاً 😊');
-  }
+  if(!selectedSize){ e.preventDefault(); alert('الرجاء اختيار المقاس أولاً 😊'); }
 });
-
 function copyMessage(){
   const msg = getMessage();
   if(navigator.clipboard){
     navigator.clipboard.writeText(msg).then(()=>alert('تم نسخ الرسالة ✅'));
-  } else {
-    const ta = document.createElement('textarea');
-    ta.value = msg; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); ta.remove();
-    alert('تم نسخ الرسالة ✅');
   }
 }
-
-function openLightbox(index){
-  currentIndex = index;
-  document.getElementById('lightbox-img').src = images[currentIndex];
-  document.getElementById('counter').textContent = `${currentIndex+1} / ${images.length}`;
-  document.getElementById('lightbox').classList.add('active');
-}
-function closeLightbox(){ document.getElementById('lightbox').classList.remove('active'); }
-function changeImage(dir){
-  currentIndex = (currentIndex + dir + images.length) % images.length;
-  document.getElementById('lightbox-img').src = images[currentIndex];
-  document.getElementById('counter').textContent = `${currentIndex+1} / ${images.length}`;
-}
-document.addEventListener('keydown', e=>{
-  if(!document.getElementById('lightbox').classList.contains('active')) return;
-  if(e.key === 'Escape') closeLightbox();
-  if(e.key === 'ArrowRight') changeImage(-1);
-  if(e.key === 'ArrowLeft') changeImage(1);
-});
 </script>
 </body>
 </html>
