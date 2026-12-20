@@ -18,16 +18,24 @@ header p{font-size:15px; color:#6b4f55;}
 .hero p{font-size:15px; color:#5b4a47;}
 .products{padding:20px; max-width:500px; margin:auto;}
 .card{background:#fff !important; border-radius:18px; padding:15px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,.08);}
-.gallery img{width:100%; border-radius:14px; aspect-ratio:4/5; object-fit:cover; cursor:zoom-in; display:block; background:#fdf2f4;}
+.gallery img#mainImg{width:100%; border-radius:14px; aspect-ratio:4/5; object-fit:cover; cursor:zoom-in; display:block; background:#fdf2f4;}
+.thumbs{display:flex; gap:8px; margin-top:10px; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch;}
+.thumb{width:62px; height:78px; flex:0 0 auto; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; opacity:.7;}
+.thumb.active{border-color:#a45e70; opacity:1;}
 .card h3{color:#a45e70; font-size:22px; margin:12px 0 4px;}
 .meta{color:#7a6563; font-size:14px; margin-bottom:10px;}
 .sizes-label{color:#b3848e; font-size:14px; margin-bottom:8px; font-weight:600;}
 .size-options{display:flex; justify-content:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
 .size-btn{background:#fdf2f4; color:#a45e70; border:2px solid #f0d5da; padding:8px 16px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600;}
 .size-btn.active{background:#a45e70; color:#fff; border-color:#a45e70;}
-a.order{display:block; text-decoration:none; text-align:center; background:#25D366; color:#fff; padding:14px; border-radius:10px; font-size:16px; font-weight:700; margin-bottom:8px;}
-button.copy{background:#a45e70; color:#fff; border:0; padding:12px; border-radius:10px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; width:100%;}
+a.order{display:block; text-decoration:none; text-align:center; background:#25D366; color:#fff; padding:14px; border-radius:10px; font-size:16px; font-weight:700;}
 footer{background:#f7e4e7; text-align:center; padding:20px; font-size:13px; color:#6b4f55; margin-top:15px;}
+#lightbox{display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:999; align-items:center; justify-content:center;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:96%; max-height:92%; border-radius:10px;}
+#lightbox .x{position:absolute; top:14px; left:18px; color:#fff; font-size:34px; cursor:pointer;}
+#lightbox .nav{position:absolute; top:50%; color:#fff; font-size:40px; cursor:pointer; padding:10px; user-select:none;}
+#lightbox .prev{right:8px;} #lightbox .next{left:8px;}
 </style>
 </head>
 <body>
@@ -45,8 +53,17 @@ footer{background:#f7e4e7; text-align:center; padding:20px; font-size:13px; colo
 <section class="products">
   <div class="card">
     <div class="gallery">
-      <!-- هنا الصورة المرفقة من الرابط الخاص بك مباشرة -->
-      <img src="https://i.postimg.cc/cr3YmkKp/9e496aa8-4e7e-46e3-ba70-569e8af97410.jpg" alt="طقم شاموا مبطن فرو">
+      <img id="mainImg" alt="طقم شاموا مبطن فرو">
+      <div class="thumbs">
+        <!-- ضعي روابط صورك هنا -->
+        <img class="thumb active" src="رابط_الصورة_1" alt="صورة 1">
+        <img class="thumb" src="رابط_الصورة_2" alt="صورة 2">
+        <img class="thumb" src="رابط_الصورة_3" alt="صورة 3">
+        <img class="thumb" src="رابط_الصورة_4" alt="صورة 4">
+        <img class="thumb" src="رابط_الصورة_5" alt="صورة 5">
+        <img class="thumb" src="رابط_الصورة_6" alt="صورة 6">
+        <img class="thumb" src="رابط_الصورة_7" alt="صورة 7">
+      </div>
     </div>
     <h3>طقم شاموا مبطن فرو</h3>
     <p class="meta">Verbena - كود 3269</p>
@@ -56,32 +73,55 @@ footer{background:#f7e4e7; text-align:center; padding:20px; font-size:13px; colo
       <button class="size-btn" onclick="selectSize(this,'12 شهر')">12 شهر</button>
       <button class="size-btn" onclick="selectSize(this,'18 شهر')">18 شهر</button>
     </div>
-    <a class="order" id="orderBtn" href="https://wa.me/905395013630" target="_blank">اطلب عبر واتساب</a>
-    <button class="copy" onclick="copyMessage()">نسخ رسالة الطلب</button>
+    <a class="order" id="orderBtn" href="https://wa.me/905395013630?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B7%D9%82%D9%85%20%D8%B4%D8%A7%D9%85%D9%88%D8%A7%20%D9%85%D8%A8%D8%B7%D9%86%20%D9%81%D8%B1%D9%88%20%D9%83%D9%88%D8%AF%203269">اطلب عبر واتساب</a>
   </div>
 </section>
+
+<div id="lightbox">
+  <span class="x" id="lbClose">&times;</span>
+  <span class="nav prev" id="lbPrev">&#10095;</span>
+  <img id="lbImg" alt="">
+  <span class="nav next" id="lbNext">&#10094;</span>
+</div>
 
 <footer>Little Baby © 2026</footer>
 
 <script>
-let selectedSize = null;
-function getMessage(){
-  return `مرحباً، أريد طلب طقم شاموا مبطن فرو كود 3269، المقاس: ${selectedSize || 'غير محدد'}`;
+const thumbs = Array.from(document.querySelectorAll('.thumb'));
+const mainImg = document.getElementById('mainImg');
+let cur = 0;
+function show(i){
+  cur = (i + thumbs.length) % thumbs.length;
+  mainImg.src = thumbs[cur].src;
+  thumbs.forEach(t=>t.classList.remove('active'));
+  thumbs[cur].classList.add('active');
+  thumbs[cur].scrollIntoView({block:'nearest', inline:'center'});
 }
+thumbs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+mainImg.src = thumbs[0].src;
+
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+function openLb(){ lbImg.src = thumbs[cur].src; lb.classList.add('open'); }
+function lbShow(d){ show(cur+d); lbImg.src = thumbs[cur].src; }
+mainImg.addEventListener('click', openLb);
+document.getElementById('lbClose').onclick = ()=>lb.classList.remove('open');
+document.getElementById('lbPrev').onclick = ()=>lbShow(-1);
+document.getElementById('lbNext').onclick = ()=>lbShow(1);
+lb.addEventListener('click', e=>{ if(e.target===lb) lb.classList.remove('open'); });
+let sx=null;
+lb.addEventListener('touchstart', e=>{ sx=e.touches[0].clientX; });
+lb.addEventListener('touchend', e=>{
+  if(sx===null) return;
+  const dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>50) lbShow(dx>0?-1:1);
+  sx=null;
+});
+
 function selectSize(btn, size){
   document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  selectedSize = size;
-  document.getElementById('orderBtn').href = "https://wa.me/905395013630?text=" + encodeURIComponent(getMessage());
-}
-document.getElementById('orderBtn').addEventListener('click', function(e){
-  if(!selectedSize){ e.preventDefault(); alert('الرجاء اختيار المقاس أولاً 😊'); }
-});
-function copyMessage(){
-  const msg = getMessage();
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(msg).then(()=>alert('تم نسخ الرسالة ✅'));
-  }
+  const msg = `مرحباً، أريد طلب طقم شاموا مبطن فرو كود 3269، المقاس: ${size}`;
+  document.getElementById('orderBtn').href = "https://wa.me/905395013630?text=" + encodeURIComponent(msg);
 }
 </script>
 </body>
