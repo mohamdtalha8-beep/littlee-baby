@@ -5,77 +5,255 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <title>Little Baby | متجر ملابس الأطفال</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{ color-scheme: light only; }
+:root{ color-scheme: light only; --main:#a45e70; --light:#fdf2f4; --accent:#e94b6e; }
 *{box-sizing:border-box; margin:0; padding:0;}
-body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:#fffaf7 !important; color:#493b39 !important; line-height:1.6;}
-header{background:#f7e4e7; text-align:center; padding:25px 15px;}
-header h1{color:#a45e70; font-size:36px; margin-bottom:5px;}
-header p{font-size:15px; color:#6b4f55;}
-.hero{background:#f5eee4; text-align:center; padding:30px 15px;}
-.hero h2{font-size:24px; color:#a45e70;}
-.hero p{font-size:15px; color:#5b4a47;}
-.products{padding:20px; max-width:500px; margin:auto;}
-.card{background:#fff !important; border-radius:18px; padding:15px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,.08);}
-.gallery img#mainImg{width:100%; border-radius:14px; aspect-ratio:4/5; object-fit:cover; cursor:zoom-in; display:block; background:#fdf2f4;}
-.thumbs{display:flex; gap:8px; margin-top:10px; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch;}
-.thumb{width:62px; height:78px; flex:0 0 auto; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; opacity:.7;}
-.thumb.active{border-color:#a45e70; opacity:1;}
-.card h3{color:#a45e70; font-size:22px; margin:12px 0 4px;}
-.meta{color:#7a6563; font-size:14px; margin-bottom:10px;}
-.sizes-label{color:#b3848e; font-size:14px; margin-bottom:8px; font-weight:600;}
-.size-options{display:flex; justify-content:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
-.size-btn{background:#fdf2f4; color:#a45e70; border:2px solid #f0d5da; padding:8px 16px; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600;}
-.size-btn.active{background:#a45e70; color:#fff; border-color:#a45e70;}
-a.order{display:block; text-decoration:none; text-align:center; background:#25D366; color:#fff; padding:14px; border-radius:10px; font-size:16px; font-weight:700;}
-footer{background:#f7e4e7; text-align:center; padding:20px; font-size:13px; color:#6b4f55; margin-top:15px;}
-#lightbox{display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:999; align-items:center; justify-content:center;}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:#f7f5f3 !important; color:#333 !important; line-height:1.5; padding-bottom:85px;}
+
+/* ===== الشريط العلوي ===== */
+.topbar{
+  background:#fff; padding:10px 12px; display:flex; align-items:center; gap:8px;
+  position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.search-box{
+  flex:1; display:flex; align-items:center; background:#f5f5f5; border-radius:25px;
+  padding:8px 14px;
+}
+.search-box input{
+  border:0; background:transparent; outline:none; width:100%; font-family:inherit;
+  font-size:14px; color:#333;
+}
+.search-box span{font-size:18px; margin-left:8px; color:#888;}
+.top-icon{
+  background:transparent; border:0; font-size:24px; cursor:pointer; position:relative;
+  padding:5px;
+}
+.badge-num{
+  position:absolute; top:0; left:0; background:var(--accent); color:#fff;
+  font-size:11px; font-weight:700; min-width:18px; height:18px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px;
+}
+
+/* ===== البانر ===== */
+.banner{
+  margin:10px 12px; border-radius:16px; background:linear-gradient(135deg,#ffd6e0,#ffe9d6);
+  padding:22px 18px; text-align:center; position:relative; overflow:hidden;
+}
+.banner h2{color:#c2185b; font-size:22px; font-weight:800; margin-bottom:5px;}
+.banner p{color:#7a4a5c; font-size:13px;}
+.banner .tag{
+  position:absolute; bottom:8px; right:10px; background:#333; color:#fff;
+  padding:2px 8px; border-radius:8px; font-size:11px;
+}
+
+/* ===== عنوان القسم ===== */
+.section-head{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 15px 8px;
+}
+.section-head h3{font-size:17px; color:#333; font-weight:800;}
+.section-head a{color:var(--main); text-decoration:none; font-size:13px; font-weight:600;}
+
+/* ===== شبكة المنتجات ===== */
+.grid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+  padding:0 10px 10px;
+}
+@media(min-width:600px){ .grid{grid-template-columns:repeat(3,1fr); max-width:900px; margin:auto;} }
+@media(min-width:900px){ .grid{grid-template-columns:repeat(4,1fr); max-width:1200px;} }
+
+/* ===== بطاقة المنتج ===== */
+.card{
+  background:#fff; border-radius:12px; overflow:hidden; position:relative;
+  box-shadow:0 2px 8px rgba(0,0,0,.06); display:flex; flex-direction:column;
+}
+.badge-discount{
+  position:absolute; top:8px; right:8px; background:var(--accent); color:#fff;
+  padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700; z-index:2;
+}
+.fav-btn{
+  position:absolute; top:8px; left:8px; background:rgba(255,255,255,.9); border:0;
+  border-radius:50%; width:32px; height:32px; display:flex; align-items:center;
+  justify-content:center; cursor:pointer; font-size:16px; z-index:2; color:#aaa;
+}
+.fav-btn.active{color:#e74c3c;}
+.card .img-wrap{position:relative; background:#f9f9f9;}
+.card img.mainImg{ width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+.thumbs-row{ display:flex; gap:4px; padding:4px 6px; overflow-x:auto; background:#fff; }
+.thumb{
+  width:34px; height:42px; flex:0 0 auto; object-fit:cover; border-radius:4px;
+  border:1px solid transparent; cursor:pointer; opacity:.6;
+}
+.thumb.active{border-color:var(--main); opacity:1;}
+.card-body{padding:8px 10px 12px; display:flex; flex-direction:column; flex:1;}
+.brand{color:#888; font-size:11px; margin-bottom:2px;}
+.card h4{
+  color:#333; font-size:13px; font-weight:700; margin-bottom:4px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  min-height:34px;
+}
+.rating{color:#ffc107; font-size:12px; margin-bottom:4px;}
+.rating span{color:#888; font-size:11px; margin-right:3px;}
+.sizes{display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;}
+.size-btn{
+  background:#f5f5f5; border:1px solid #e0e0e0; color:#666; padding:3px 7px;
+  border-radius:5px; font-family:inherit; font-size:11px; cursor:pointer;
+}
+.size-btn.active{background:var(--main); color:#fff; border-color:var(--main);}
+.price-row{display:flex; align-items:center; gap:6px; margin-bottom:6px;}
+.price{color:var(--accent); font-size:16px; font-weight:800;}
+.old-price{color:#999; font-size:12px; text-decoration:line-through;}
+.add-btn{
+  background:var(--main); color:#fff; border:0; padding:8px; border-radius:8px;
+  font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; margin-top:auto;
+  width:100%;
+}
+.add-btn:hover{background:#8e4f60;}
+
+/* ===== الشريط السفلي ===== */
+.bottom-nav{
+  position:fixed; bottom:0; left:0; right:0; background:#fff;
+  display:flex; justify-content:space-around; padding:6px 0 8px;
+  box-shadow:0 -3px 15px rgba(164,94,112,.12); z-index:99;
+  border-top:1px solid #f7e4e7;
+}
+.nav-item{
+  display:flex; flex-direction:column; align-items:center; font-size:11px;
+  color:#b3848e; text-decoration:none; padding:4px 12px; position:relative;
+  cursor:pointer; background:transparent; border:0; font-family:inherit;
+  transition:color .2s;
+}
+.nav-item .icon{
+  display:flex; align-items:center; justify-content:center;
+  width:36px; height:36px; border-radius:12px; margin-bottom:2px;
+  transition:background .2s, transform .2s; position:relative;
+}
+.nav-item .icon svg{width:20px; height:20px;}
+.nav-item.active{color:#a45e70; font-weight:700;}
+.nav-item.active .icon{background:#f7e4e7; transform:translateY(-2px);}
+.nav-item:active .icon{transform:scale(.9);}
+.nav-item .badge-num{
+  position:absolute; top:-3px; right:0; background:#e94b6e; color:#fff;
+  font-size:10px; font-weight:700; min-width:16px; height:16px;
+  border-radius:8px; display:flex; align-items:center; justify-content:center;
+  padding:0 4px;
+}
+
+/* ===== السلة Drawer ===== */
+.overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:200;
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.overlay.open{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; left:0; bottom:0; width:85%; max-width:380px;
+  background:#fff; z-index:201; transform:translateX(-100%);
+  transition:transform .3s; display:flex; flex-direction:column;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{
+  padding:15px; border-bottom:1px solid #eee; display:flex;
+  justify-content:space-between; align-items:center;
+}
+.drawer-head h3{color:var(--main); font-size:18px;}
+.drawer-head button{background:transparent; border:0; font-size:22px; cursor:pointer;}
+.drawer-body{flex:1; overflow-y:auto; padding:12px;}
+.cart-item{
+  display:flex; gap:10px; padding-bottom:10px; margin-bottom:10px;
+  border-bottom:1px solid #eee; font-size:13px;
+}
+.cart-item-info{flex:1;}
+.cart-item-info strong{display:block; color:#333; font-size:13px; margin-bottom:2px;}
+.cart-item-info .sub{color:#888; font-size:11px;}
+.cart-qty{display:flex; align-items:center; gap:6px; margin-top:6px;}
+.cart-qty button{
+  background:#f5f5f5; border:0; width:24px; height:24px; border-radius:5px;
+  font-weight:700; cursor:pointer; font-family:inherit;
+}
+.remove-item{background:transparent; border:0; color:#c0392b; cursor:pointer; font-size:16px;}
+.drawer-foot{padding:15px; border-top:1px solid #eee; background:#fafafa;}
+.total-row{display:flex; justify-content:space-between; margin-bottom:10px; font-size:15px; font-weight:700; color:#333;}
+.checkout-btn{
+  background:#25D366; color:#fff; border:0; padding:12px; width:100%;
+  border-radius:10px; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer;
+}
+
+/* ===== Lightbox ===== */
+#lightbox{display:none; position:fixed; inset:0; background:rgba(0,0,0,.9); z-index:300; align-items:center; justify-content:center;}
 #lightbox.open{display:flex;}
-#lightbox img{max-width:96%; max-height:92%; border-radius:10px;}
+#lightbox img{max-width:94%; max-height:88%; border-radius:10px;}
 #lightbox .x{position:absolute; top:14px; left:18px; color:#fff; font-size:34px; cursor:pointer;}
-#lightbox .nav{position:absolute; top:50%; color:#fff; font-size:40px; cursor:pointer; padding:10px; user-select:none;}
+#lightbox .nav{position:absolute; top:50%; color:#fff; font-size:36px; cursor:pointer; padding:10px; user-select:none;}
 #lightbox .prev{right:8px;} #lightbox .next{left:8px;}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Little Baby</h1>
-  <p>أناقة وراحة لصغاركم ❤️</p>
-</header>
-
-<section class="hero">
-  <h2>أجمل ملابس الأطفال</h2>
-  <p>اكتشفوا مجموعتنا الجديدة من الشاموا المبطن الفرو</p>
-</section>
-
-<section class="products">
-  <div class="card">
-    <div class="gallery">
-      <img id="mainImg" alt="طقم شاموا مبطن فرو">
-      <div class="thumbs">
-        <!-- الصور المرفوعة داخل نفس المستودع -->
-        <img class="thumb active" src="1.jpg" alt="صورة 1">
-        <img class="thumb" src="2.jpg" alt="صورة 2">
-        <img class="thumb" src="3.jpg" alt="صورة 3">
-        <img class="thumb" src="4.jpg" alt="صورة 4">
-        <img class="thumb" src="5.jpg" alt="صورة 5">
-        <img class="thumb" src="6.jpg" alt="صورة 6">
-        <img class="thumb" src="7.jpg" alt="صورة 7">
-      </div>
-    </div>
-    <h3>طقم شاموا مبطن فرو</h3>
-    <p class="meta">Verbena - كود 3269</p>
-    <p class="sizes-label">اختاري المقاس:</p>
-    <div class="size-options">
-      <button class="size-btn" onclick="selectSize(this,'6 أشهر')">6 أشهر</button>
-      <button class="size-btn" onclick="selectSize(this,'12 شهر')">12 شهر</button>
-      <button class="size-btn" onclick="selectSize(this,'18 شهر')">18 شهر</button>
-    </div>
-    <a class="order" id="orderBtn" href="https://wa.me/905395013630?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%B7%D9%82%D9%85%20%D8%B4%D8%A7%D9%85%D9%88%D8%A7%20%D9%85%D8%A8%D8%B7%D9%86%20%D9%81%D8%B1%D9%88%20%D9%83%D9%88%D8%AF%203269">اطلب عبر واتساب</a>
+<div class="topbar">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="search" id="searchInput" placeholder="ابحثي عن ماركة، منتج أو كود...">
   </div>
-</section>
+  <button class="top-icon" onclick="openDrawer()">🛒<span class="badge-num" id="cartCount">0</span></button>
+</div>
+
+<div class="banner">
+  <h2>خصومات حصرية لصغاركم 💕</h2>
+  <p>مجموعة جديدة من الشاموا المبطن الفرو</p>
+  <div class="tag">1/3</div>
+</div>
+
+<div class="section-head">
+  <h3>🛍️ كل المنتجات</h3>
+  <a href="#">عرض الكل ‹</a>
+</div>
+
+<section class="grid" id="productsGrid"></section>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="scrollTo(0,0)">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+    </span>
+    الرئيسية
+  </button>
+  <button class="nav-item" onclick="openDrawer()">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="badge-num" id="cartCountBottom">0</span>
+    </span>
+    السلة
+  </button>
+  <button class="nav-item">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </span>
+    المفضلة
+  </button>
+  <button class="nav-item">
+    <span class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </span>
+    الحساب
+  </button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>سلة المشتريات</h3>
+    <button onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row">
+      <span>المجموع:</span>
+      <span id="cartTotal">0 ₪</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">إتمام الطلب عبر واتساب</button>
+  </div>
+</div>
 
 <div id="lightbox">
   <span class="x" id="lbClose">&times;</span>
@@ -84,45 +262,202 @@ footer{background:#f7e4e7; text-align:center; padding:20px; font-size:13px; colo
   <span class="nav next" id="lbNext">&#10094;</span>
 </div>
 
-<footer>Little Baby © 2026</footer>
-
 <script>
-const thumbs = Array.from(document.querySelectorAll('.thumb'));
-const mainImg = document.getElementById('mainImg');
-let cur = 0;
-function show(i){
-  cur = (i + thumbs.length) % thumbs.length;
-  mainImg.src = thumbs[cur].src;
-  thumbs.forEach(t=>t.classList.remove('active'));
-  thumbs[cur].classList.add('active');
-  thumbs[cur].scrollIntoView({block:'nearest', inline:'center'});
+const products = [
+  {
+    id: 1, name: "طقم شاموا مبطن فرو", code: "3269",
+    brand: "Verbena", price: 250, oldPrice: 300,
+    sizes: ["6 أشهر","12 شهر","18 شهر"],
+    images: ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg"],
+    rating: 4.8, reviews: 162
+  }
+];
+
+const CURRENCY = "₪";
+let cart = JSON.parse(localStorage.getItem('lb_cart') || '[]');
+let favorites = JSON.parse(localStorage.getItem('lb_fav') || '[]');
+let currentGallery = [], currentIndex = 0;
+let searchQuery = '';
+
+function renderProducts(){
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
+  const list = products.filter(p => {
+    if(!searchQuery) return true;
+    return (p.name + ' ' + p.code + ' ' + p.brand).toLowerCase().includes(searchQuery.toLowerCase());
+  });
+  if(list.length === 0){
+    grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">لا توجد نتائج 🔍</p>';
+    return;
+  }
+  list.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    if(p.oldPrice > 0){
+      const b = document.createElement('div');
+      b.className = 'badge-discount';
+      b.textContent = `%-${Math.round((1 - p.price/p.oldPrice)*100)}`;
+      card.appendChild(b);
+    }
+
+    const fav = document.createElement('button');
+    fav.className = 'fav-btn' + (favorites.includes(p.id) ? ' active' : '');
+    fav.innerHTML = favorites.includes(p.id) ? '❤️' : '🤍';
+    fav.onclick = () => {
+      if(favorites.includes(p.id)) favorites = favorites.filter(x => x !== p.id);
+      else favorites.push(p.id);
+      localStorage.setItem('lb_fav', JSON.stringify(favorites));
+      renderProducts();
+    };
+    card.appendChild(fav);
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'img-wrap';
+    const mainImg = document.createElement('img');
+    mainImg.className = 'mainImg';
+    mainImg.src = p.images[0];
+    mainImg.alt = p.name;
+    mainImg.onclick = () => openLightbox(p.images, 0);
+    imgWrap.appendChild(mainImg);
+    card.appendChild(imgWrap);
+
+    const thumbsRow = document.createElement('div');
+    thumbsRow.className = 'thumbs-row';
+    p.images.forEach((src, i) => {
+      const t = document.createElement('img');
+      t.className = 'thumb' + (i===0?' active':'');
+      t.src = src;
+      t.onclick = () => {
+        mainImg.src = src;
+        thumbsRow.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));
+        t.classList.add('active');
+        mainImg.onclick = () => openLightbox(p.images, i);
+      };
+      thumbsRow.appendChild(t);
+    });
+    card.appendChild(thumbsRow);
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const brandEl = document.createElement('p');
+    brandEl.className = 'brand';
+    brandEl.textContent = p.brand;
+    body.appendChild(brandEl);
+
+    const h4 = document.createElement('h4');
+    h4.textContent = p.name;
+    body.appendChild(h4);
+
+    const ratingEl = document.createElement('div');
+    ratingEl.className = 'rating';
+    ratingEl.innerHTML = '★★★★★ <span>(' + p.reviews + ')</span>';
+    body.appendChild(ratingEl);
+
+    const sizesEl = document.createElement('div');
+    sizesEl.className = 'sizes';
+    let selectedSize = null;
+    p.sizes.forEach(sz => {
+      const b = document.createElement('button');
+      b.className = 'size-btn';
+      b.textContent = sz;
+      b.onclick = () => {
+        sizesEl.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        selectedSize = sz;
+      };
+      sizesEl.appendChild(b);
+    });
+    body.appendChild(sizesEl);
+
+    const priceRow = document.createElement('div');
+    priceRow.className = 'price-row';
+    priceRow.innerHTML = `<span class="price">${p.price} ${CURRENCY}</span>` +
+      (p.oldPrice > 0 ? `<span class="old-price">${p.oldPrice} ${CURRENCY}</span>` : '');
+    body.appendChild(priceRow);
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-btn';
+    addBtn.textContent = '+ أضيفي إلى السلة';
+    addBtn.onclick = () => {
+      if(!selectedSize){ alert('اختاري المقاس أولاً 😊'); return; }
+      addToCart(p, selectedSize);
+    };
+    body.appendChild(addBtn);
+
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
 }
-thumbs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
-mainImg.src = thumbs[0].src;
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  searchQuery = e.target.value; renderProducts();
+});
+
+function addToCart(p, size){
+  const existing = cart.find(it => it.id === p.id && it.size === size);
+  if(existing) existing.qty++;
+  else cart.push({ id:p.id, name:p.name, price:p.price, size, qty:1 });
+  saveCart(); alert('تمت الإضافة إلى السلة ✅');
+}
+function removeFromCart(i){ cart.splice(i,1); saveCart(); }
+function changeQty(i, d){ cart[i].qty += d; if(cart[i].qty <= 0) cart.splice(i,1); saveCart(); }
+function saveCart(){ localStorage.setItem('lb_cart', JSON.stringify(cart)); renderCart(); }
+function renderCart(){
+  const totalQty = cart.reduce((s,i)=>s+i.qty, 0);
+  document.getElementById('cartCount').textContent = totalQty;
+  document.getElementById('cartCountBottom').textContent = totalQty;
+  const body = document.getElementById('cartBody');
+  body.innerHTML = '';
+  if(cart.length === 0){
+    body.innerHTML = '<p style="text-align:center; color:#888; padding:30px;">السلة فارغة 🛒</p>';
+  }
+  cart.forEach((it, i) => {
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-info">
+        <strong>${it.name}</strong>
+        <span class="sub">مقاس: ${it.size}</span>
+        <div class="cart-qty">
+          <button onclick="changeQty(${i},-1)">−</button>
+          <span>${it.qty}</span>
+          <button onclick="changeQty(${i},1)">+</button>
+          <span style="margin-right:auto; font-weight:700; color:#e94b6e;">${it.price*it.qty} ${CURRENCY}</span>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeFromCart(${i})">🗑️</button>
+    `;
+    body.appendChild(div);
+  });
+  const total = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  document.getElementById('cartTotal').textContent = `${total} ${CURRENCY}`;
+}
+function openDrawer(){ document.getElementById('overlay').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+function closeDrawer(){ document.getElementById('overlay').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
+function checkout(){
+  if(cart.length === 0){ alert('السلة فارغة!'); return; }
+  let msg = 'مرحباً، أريد طلب المنتجات التالية:\n';
+  cart.forEach(it => { msg += `• ${it.name} - مقاس ${it.size} × ${it.qty} = ${it.price*it.qty} ${CURRENCY}\n`; });
+  const total = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  msg += `\nالمجموع: ${total} ${CURRENCY}`;
+  window.open("https://wa.me/905395013630?text=" + encodeURIComponent(msg), "_blank");
+}
 
 const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
-function openLb(){ lbImg.src = thumbs[cur].src; lb.classList.add('open'); }
-function lbShow(d){ show(cur+d); lbImg.src = thumbs[cur].src; }
-mainImg.addEventListener('click', openLb);
+function openLightbox(imgs, idx){ currentGallery = imgs; currentIndex = idx; lbImg.src = currentGallery[currentIndex]; lb.classList.add('open'); }
+function lbShow(d){ currentIndex = (currentIndex + d + currentGallery.length) % currentGallery.length; lbImg.src = currentGallery[currentIndex]; }
 document.getElementById('lbClose').onclick = ()=>lb.classList.remove('open');
 document.getElementById('lbPrev').onclick = ()=>lbShow(-1);
 document.getElementById('lbNext').onclick = ()=>lbShow(1);
 lb.addEventListener('click', e=>{ if(e.target===lb) lb.classList.remove('open'); });
 let sx=null;
 lb.addEventListener('touchstart', e=>{ sx=e.touches[0].clientX; });
-lb.addEventListener('touchend', e=>{
-  if(sx===null) return;
-  const dx=e.changedTouches[0].clientX-sx;
-  if(Math.abs(dx)>50) lbShow(dx>0?-1:1);
-  sx=null;
-});
+lb.addEventListener('touchend', e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) lbShow(dx>0?-1:1); sx=null; });
 
-function selectSize(btn, size){
-  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const msg = `مرحباً، أريد طلب طقم شاموا مبطن فرو كود 3269، المقاس: ${size}`;
-  document.getElementById('orderBtn').href = "https://wa.me/905395013630?text=" + encodeURIComponent(msg);
-}
+renderProducts();
+renderCart();
 </script>
 </body>
 </html>
