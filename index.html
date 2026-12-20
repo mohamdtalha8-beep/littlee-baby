@@ -98,7 +98,6 @@ body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:#f7f5f3 !important;
 #lightbox .nav{position:absolute; top:50%; color:#fff; font-size:36px; cursor:pointer; padding:10px;}
 #lightbox .prev{right:8px;} #lightbox .next{left:8px;}
 
-/* توست الإضافة للسلة */
 #toast{
   position:fixed; bottom:100px; left:50%; transform:translateX(-50%) translateY(20px);
   background:#333; color:#fff; padding:12px 22px; border-radius:25px;
@@ -206,7 +205,6 @@ body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:#f7f5f3 !important;
 </div>
 
 <script>
-/* ========== المنتجات بالأسعار الجديدة ========== */
 const products = [
   {
     id: 1, name: "طقم شاموا مبطن فرو", code: "3269",
@@ -230,13 +228,11 @@ let favorites = JSON.parse(localStorage.getItem('lb_fav') || '[]');
 let currentGallery = [], currentIndex = 0;
 let searchQuery = '';
 
-/* ========== رابط الصورة الكامل ========== */
 function getImageUrl(prod){
   if(!prod || !prod.images || !prod.images.length) return '';
   return new URL(prod.images[0], window.location.href).href;
 }
 
-/* ========== التوست ========== */
 function showToast(text){
   let t = document.getElementById('toast');
   if(!t){
@@ -250,7 +246,6 @@ function showToast(text){
   t._timeout = setTimeout(()=>t.classList.remove('show'), 1800);
 }
 
-/* ========== عرض المنتجات ========== */
 function renderProducts(){
   const grid = document.getElementById('productsGrid');
   grid.innerHTML = '';
@@ -355,7 +350,7 @@ function renderProducts(){
     addBtn.className = 'add-btn';
     addBtn.textContent = '+ أضيفي إلى السلة';
     addBtn.onclick = () => {
-      if(!selectedSize){ alert('اختاري المقاس أولاً 😊'); return; }
+      if(!selectedSize){ showToast('اختاري المقاس أولاً 😊'); return; }
       addToCart(p, selectedSize);
     };
     body.appendChild(addBtn);
@@ -369,7 +364,6 @@ document.getElementById('searchInput').addEventListener('input', e=>{
   searchQuery = e.target.value; renderProducts();
 });
 
-/* ========== السلة ========== */
 function addToCart(p, size){
   const existing = cart.find(it => it.id === p.id && it.size === size);
   if(existing) existing.qty++;
@@ -414,7 +408,6 @@ function renderCart(){
   document.getElementById('cartTotal').textContent = `${total} ${CURRENCY}`;
 }
 
-/* ========== المفضلة ========== */
 function updateFavCount(){
   document.getElementById('favCount').textContent = favorites.length;
 }
@@ -448,7 +441,7 @@ function openProductFromFav(id){
   const sizes = p.sizes.join(' / ');
   const sz = prompt(`اختاري المقاس لـ "${p.name}":\n${sizes}`, p.sizes[0]);
   if(!sz) return;
-  if(!p.sizes.includes(sz)){ alert('المقاس غير صحيح، المقاسات المتوفرة: ' + sizes); return; }
+  if(!p.sizes.includes(sz)){ showToast('المقاس غير صحيح، المتوفر: ' + sizes); return; }
   addToCart(p, sz);
   closeAllDrawers();
 }
@@ -461,7 +454,6 @@ function toggleFavorite(id){
   renderFavDrawer();
 }
 
-/* ========== إدارة الدرج ========== */
 function openDrawer(){
   closeAllDrawers();
   document.getElementById('overlay').classList.add('open');
@@ -485,7 +477,6 @@ function closeAllDrawers(){
   document.getElementById('accountDrawer').classList.remove('open');
 }
 
-/* ========== إتمام الطلب مع رابط الصورة ========== */
 function checkout(){
   if(cart.length === 0){ showToast('السلة فارغة! 🛒'); return; }
   let msg = 'مرحباً، أريد طلب المنتجات التالية:\n\n';
@@ -501,7 +492,6 @@ function checkout(){
   window.open("https://wa.me/905395013630?text=" + encodeURIComponent(msg), "_blank");
 }
 
-/* ========== Lightbox ========== */
 const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
 function openLightbox(imgs, idx){ currentGallery = imgs; currentIndex = idx; lbImg.src = currentGallery[currentIndex]; lb.classList.add('open'); }
 function lbShow(d){ currentIndex = (currentIndex + d + currentGallery.length) % currentGallery.length; lbImg.src = currentGallery[currentIndex]; }
